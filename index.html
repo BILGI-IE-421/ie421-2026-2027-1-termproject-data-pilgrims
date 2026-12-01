@@ -14,6 +14,7 @@
             --muted: #64748B;
             --border: #E2E8F0;
             --background: #F8FAFC;
+            --highlight: #F1F5F9;
         }
 
         * {
@@ -70,6 +71,16 @@
             margin-bottom: 8px;
         }
 
+        .rq-label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
         .figure {
             width: 100%;
             height: auto;
@@ -77,9 +88,33 @@
             margin: 20px auto;
         }
 
+        .embed {
+            width: 100%;
+            border: 0;
+            display: block;
+            margin: 20px auto;
+        }
+
+        .takeaway {
+            background: var(--highlight);
+            border-left: 4px solid var(--navy);
+            padding: 10px 16px;
+            font-weight: bold;
+            margin: 8px 0 16px;
+        }
+
         .caption {
             font-size: 14px;
             color: var(--muted);
+        }
+
+        .questions li {
+            margin-bottom: 8px;
+        }
+
+        .references li {
+            margin-bottom: 8px;
+            font-size: 15px;
         }
 
         .links a {
@@ -114,140 +149,424 @@
             A Big Mac Index Analysis
         </h1>
 
-        <p>Data Pilgrims | M2 Data & EDA Checkpoint</p>
+        <p>IE421 Project | Data Pilgrims</p>
     </header>
 
     <main>
 
+        <!-- 1. Opening hook -->
         <section>
-            <h2>Project Overview</h2>
+            <h2>A $7.92 burger that cost 67 cents three years later</h2>
 
             <p>
-                This project investigates the relationship between
-                global oil-price movements and Big Mac Index currency
-                valuation gaps across economies.
+                In July 2012 a Big Mac in Venezuela cost $7.92 at the official
+                exchange rate, about twice the American price. In July 2015
+                the same burger cost $0.67, 84% below the American price.
+                The burger had not changed; the currency had, and the
+                Venezuelan economy runs on oil.
             </p>
 
             <p>
-                The analysis combines The Economist's Big Mac Index,
-                Brent crude oil prices from the U.S. Energy Information
-                Administration (EIA), and oil production and consumption
-                statistics from the Energy Institute.
-            </p>
-
-            <p>
-                The merged historical dataset contains 2,011
-                economy-edition observations and 18 variables.
-                The analysis is exploratory and does not establish
-                causal relationships.
+                The Economist's Big Mac Index is often taught as a simple test
+                of purchasing power parity: if a Big Mac is cheaper in US
+                dollars than in the United States, the local currency looks
+                undervalued. But the index compares slow-moving menu prices
+                with fast-moving exchange rates, and oil prices move the
+                currencies of oil exporters and importers in different
+                directions. If oil shocks leak into the index, it may be
+                measuring the oil market rather than purchasing power.
             </p>
         </section>
 
+        <!-- 2. The three questions -->
         <section>
-            <h2>Figure 1 — Oil Prices and Big Mac Valuation Changes</h2>
+            <h2>Three questions</h2>
+
+            <ol class="questions">
+                <li>
+                    <strong>RQ1 — Calm versus volatile oil markets.</strong>
+                    Is the association between Brent price changes and Big Mac
+                    valuation-gap changes different when oil markets are calm
+                    and when they move a lot?
+                </li>
+                <li>
+                    <strong>RQ2 — Stability over time.</strong>
+                    Has this association stayed the same from 2000 to 2026, or
+                    has it strengthened and weakened?
+                </li>
+                <li>
+                    <strong>RQ3 — Exporters versus importers.</strong>
+                    Do oil-exporting and oil-importing economies show different
+                    valuation gaps, and does that difference grow when oil is
+                    expensive?
+                </li>
+            </ol>
+        </section>
+
+        <!-- 3. Data in brief -->
+        <section>
+            <h2>The data in brief</h2>
+
+            <p>
+                We combine The Economist's Big Mac Index, daily Brent crude
+                prices from the U.S. Energy Information Administration (EIA),
+                and country oil production and consumption from the Energy
+                Institute. The merged panel holds 2,011 economy-edition
+                observations: 55 economies across 45 Big Mac editions from
+                April 2000 to July 2026.
+            </p>
+
+            <p>
+                The <em>valuation gap</em> is the Big Mac's US-dollar price
+                relative to the American price (−24% means 24% cheaper than in
+                the United States). Differences between gaps are given in
+                percentage points. Brent is averaged over the 30 days before
+                each edition, and an economy is an oil exporter when its
+                previous-year production exceeds its consumption. Every
+                uncertainty interval on this page is a 95% bootstrap interval.
+            </p>
+        </section>
+
+        <!-- 4. Findings, in the order of the questions -->
+        <section>
+            <span class="rq-label">RQ1 · Relationship</span>
+            <h2>Figure 1 — Gaps tend to rise with Brent, whether oil markets are calm or volatile</h2>
 
             <img
                 class="figure"
                 src="visuals/figure1.png"
-                alt="Scatterplot comparing Brent oil-price changes and Big Mac valuation-gap changes during calm and high-movement periods"
+                alt="Scatterplot of Brent oil-price changes against Big Mac valuation-gap changes, one point per edition, with trend lines and 95% confidence bands for calm and high-movement intervals"
             >
 
-            <h3>Interpretation</h3>
-
-            <p>
-                Each point represents one Big Mac publication edition,
-                with valuation-gap changes averaged across economies
-                appearing in consecutive editions.
+            <p class="takeaway">
+                When Brent rises, Big Mac gaps tend to rise too: about +2.6
+                points per +10% in calm intervals and +1.0 in volatile ones,
+                with overlapping uncertainty.
             </p>
 
             <p>
-                Calm and high-movement oil-price intervals show
-                different descriptive patterns. The fitted lines
-                summarize associations within each group, but
-                do not establish that oil-price movements caused
-                changes in currency valuation gaps.
+                Each point is one Big Mac edition, with the valuation-gap change
+                averaged over the economies that appear in consecutive editions.
+                Both trend lines slope upwards (calm: 95% CI 1.0 to 4.7;
+                high-movement: 0.2 to 1.7). The intervals overlap, so we cannot
+                say that the relationship differs between calm and volatile
+                oil markets.
+            </p>
+
+            <p>
+                <strong>So what?</strong> Oil prices and the index have moved
+                together, so a gap observed right after a large oil move
+                should not be read as a pure purchasing-power signal.
             </p>
 
             <p class="caption">
-                Sources: The Economist Big Mac Index and EIA Brent
-                crude oil prices. High-movement intervals are defined
-                using the standardized absolute Brent price change.
+                Sources: The Economist Big Mac Index; EIA Brent. High-movement
+                intervals are above the median standardized absolute Brent change.
+                Descriptive, not causal.
             </p>
         </section>
 
         <section>
-            <h2>Figure 2 — Historical Stability of the Relationship</h2>
+            <span class="rq-label">RQ2 · Trend over time</span>
+            <h2>Figure 2 — The oil link faded after the mid-2010s</h2>
 
             <img
                 class="figure"
                 src="visuals/figure2.png"
-                alt="Four scatterplots comparing Brent oil-price changes and Big Mac valuation changes across historical periods"
+                alt="Line chart of the rolling ten-edition slope between Brent changes and valuation-gap changes, with a 95% bootstrap band, from 2005 to 2024"
             >
 
-            <h3>Interpretation</h3>
-
-            <p>
-                The visualization compares four historical periods:
-                2001–2006, 2007–2013, 2014–2019, and 2020–2026.
+            <p class="takeaway">
+                A +10% Brent move went with +1.3 to +3.3 points of gap change
+                before 2015, and with roughly zero since 2017.
             </p>
 
             <p>
-                The first three periods exhibit positive descriptive
-                associations, while the 2020–2026 period shows a
-                negative association in the included dataset.
-                This suggests that the observed relationship
-                is not stable across historical periods.
+                The slope from Figure 1 is re-estimated in every window of ten
+                consecutive editions (about five years) and drawn at the
+                window's centre. It peaks at +3.3 points in the 2009–2014 window
+                and drops to −0.5 points in the latest window (2022–2026, 95% CI
+                −1.2 to +0.5). The same pattern appears with eight- and
+                twelve-edition windows.
             </p>
 
             <p>
-                Shared axes allow direct comparison, although each
-                period contains relatively few publication editions.
-                Correlation estimates may therefore be sensitive
-                to individual observations.
+                <strong>So what?</strong> The association in Figure 1 is mostly
+                a story of the 2000s and early 2010s; it is not a stable rule
+                for reading today's index.
             </p>
 
             <p class="caption">
-                Sources: The Economist Big Mac Index and EIA Brent
-                crude oil prices. Pearson correlations are descriptive
-                and do not establish causation.
+                Sources: The Economist Big Mac Index; EIA Brent. Windows overlap,
+                so neighbouring points are not independent.
             </p>
         </section>
 
         <section>
-            <h2>Data Sources and Methodology</h2>
+            <span class="rq-label">RQ3 · Distribution</span>
+            <h2>Figure 3 — Oil role barely separates Big Mac valuations</h2>
 
-            <p>
-                The Economist provides Big Mac prices and raw
-                USD valuation gaps. EIA provides daily Brent
-                crude oil spot prices measured in US dollars
-                per barrel. The Energy Institute provides
-                historical country-level oil production and
-                consumption statistics.
+            <img
+                class="figure"
+                src="visuals/figure3.png"
+                alt="Two histograms on a shared log scale showing the distribution of valuation gaps for oil exporters and oil importers, with medians and 95% confidence bands"
+            >
+
+            <p class="takeaway">
+                Across 26 years, knowing whether a country exports oil tells
+                you almost nothing about how cheap its Big Mac is.
             </p>
 
             <p>
-                The datasets are aligned to Big Mac publication
-                dates. Brent prices are summarized using a preceding
-                30-day average. Annual oil exposure measures are
-                matched using the previous calendar year.
+                Most Big Macs are cheaper than in the United States. The
+                exporters' median gap is −17% and the importers' −24%: a
+                difference of 7 percentage points whose 95% interval runs from
+                −8 to +23. Oil role explains about 2% of the variance in gaps.
+                The log scale treats −50% and +100% as equally far from parity;
+                the tails are real economies such as Norway (expensive) and
+                Venezuela in 2015–2016 (exchange controls).
             </p>
+
+            <p class="caption">
+                Sources: The Economist Big Mac Index; Energy Institute. Intervals
+                resample whole economies; 8 economies change oil role over time.
+            </p>
+        </section>
+
+        <section>
+            <span class="rq-label">RQ3 · Comparison across categories</span>
+            <h2>Figure 4 — Above $90 Brent, exporters pull ahead only because of Venezuela and Argentina</h2>
+
+            <img
+                class="figure"
+                src="visuals/figure4.png"
+                alt="Box plots of exporter and importer valuation gaps in three Brent price bands, with notches for the median's 95% confidence interval and Venezuela and Argentina marked above $90"
+            >
+
+            <p class="takeaway">
+                Only above $90 Brent do exporters clearly separate, and two
+                exchange-controlled economies account for most of that gap.
+            </p>
+
+            <p>
+                Exporters' median gap sits 3 points above importers' below $60
+                and 8 points above at $60–90. Above $90 the difference is 16
+                points (95% CI 11 to 34), but without Venezuela and Argentina it
+                falls to 5 points. Seven of the nine editions above $90 come
+                from 2011–2014, so this band mostly describes a single episode.
+            </p>
+
+            <p>
+                <strong>So what?</strong> The oil-price effect on the
+                exporter–importer split is driven by economies whose official
+                exchange rates did not reflect market rates, not by oil
+                exporters in general.
+            </p>
+
+            <p class="caption">
+                Sources: The Economist Big Mac Index; EIA Brent; Energy Institute.
+                Notches are 95% CIs of the median (editions resampled); Brent is
+                not inflation-adjusted.
+            </p>
+        </section>
+
+        <!-- 5. Explore: interactive and advanced figures -->
+        <section>
+            <span class="rq-label">Explore · Interactive</span>
+            <h2>Figure 5 — Every economy, edition by edition</h2>
+
+            <p>
+                Hover over a grey line to see which economy it is; pick an
+                economy from the menu to highlight it; click a legend entry to
+                show or hide a group.
+            </p>
+
+            <iframe
+                class="embed"
+                src="visuals/interactive_explorer.html"
+                title="Interactive chart of every economy's Big Mac valuation gap over time, with exporter and importer medians and the Brent price"
+                height="870"
+                loading="lazy"
+            ></iframe>
+
+            <p class="takeaway">
+                Exporters' median has sat above importers' in every edition
+                since 2011, but single economies, not the medians, carry the big
+                swings.
+            </p>
+
+            <p>
+                The difference between the two medians peaked at 41 points in
+                2012 and has ranged from 0 to 18 points since 2015. Highlighting
+                Venezuela or Norway shows how far one economy can move compared
+                with the group medians that Figures 3 and 4 summarise.
+            </p>
+
+            <p class="caption">
+                Sources: The Economist Big Mac Index; EIA Brent; Energy Institute.
+                A break in a line means the economy is missing from that edition.
+            </p>
+        </section>
+
+        <section>
+            <span class="rq-label">Explore · Animation</span>
+            <h2>Figure 6 — The tilt that appears when oil is expensive</h2>
+
+            <p>
+                Press Play to move through the years, or choose an economy under
+                “Track” to follow its path.
+            </p>
+
+            <iframe
+                class="embed"
+                src="visuals/oil_bubbles.html"
+                title="Animated bubble chart of oil balance against Big Mac valuation gap, one frame per year, with bubble area showing oil consumption"
+                height="1150"
+                loading="lazy"
+            ></iframe>
+
+            <p class="takeaway">
+                The more oil an economy exports, the less undervalued its Big
+                Mac tends to be: a weak link that tightens when oil is expensive.
+            </p>
+
+            <p>
+                Figures 3 and 4 split economies into two groups; the animation
+                keeps the full size of each economy's oil surplus or deficit. The
+                rank correlation between oil balance and valuation gap averages
+                0.20 in years with Brent at $90 or more and 0.11 otherwise, and
+                it moves with Brent across years (correlation 0.69). A static
+                chart would need 27 panels to show this tilt appearing and
+                fading.
+            </p>
+
+            <p class="caption">
+                Sources: The Economist Big Mac Index; EIA Brent; Energy Institute.
+                Bubble area shows oil consumption; the trend line and correlation
+                give every economy the same weight.
+            </p>
+        </section>
+
+        <!-- 6. Conclusion that takes a side -->
+        <section>
+            <h2>Conclusion: oil leaves a small, fading fingerprint on the Big Mac Index</h2>
+
+            <p>
+                Our answer to the title question is <strong>mostly no</strong>.
+                Oil prices and Big Mac gaps did move together in the 2000s and
+                early 2010s (Figure 1), but that link has faded since the
+                2014–2016 oil price collapse (Figure 2). Oil exporters' Big Macs
+                do look a few points less undervalued than importers' (Figures 3
+                and 5), and slightly more so when oil is expensive (Figure 6),
+                yet oil role explains only about 2% of the differences between
+                countries, and the largest gaps come from Venezuela and Argentina,
+                two economies with controlled exchange rates (Figure 4).
+            </p>
+
+            <p>
+                <strong>For readers of the index:</strong> the Big Mac Index
+                remains a usable rough signal of purchasing power. Expect oil
+                exporters' gaps to sit a few points closer to parity than
+                importers', be cautious right after large oil moves, and set
+                aside economies whose official exchange rate is not a market rate.
+            </p>
+        </section>
+
+        <!-- 7. Limitations and ethics -->
+        <section>
+            <h2>Limitations and ethics</h2>
 
             <h3>Limitations</h3>
 
-            <p>
-                Country coverage and publication frequency vary
-                over time. Historical Energy Institute oil statistics
-                include classification assumptions for economies
-                without individually reported production.
-                The separately supplied Energy Institute 2026 PDF
-                covers 2015–2025 and does not independently
-                reproduce the full historical series.
-            </p>
+            <ul>
+                <li>
+                    All results are descriptive associations, not causal effects.
+                    Consecutive editions are related, so the bootstrap intervals
+                    are somewhat too narrow.
+                </li>
+                <li>
+                    Samples are small where it matters most: 44 editions in
+                    Figure 1, ten editions per window in Figure 2, and nine
+                    editions above $90 in Figure 4, seven of them from 2011–2014.
+                </li>
+                <li>
+                    Oil role is a proxy: previous-year production minus
+                    consumption, not measured trade. Production of economies the
+                    Energy Institute does not list separately is assumed to be
+                    zero, and 8 economies change role over time.
+                </li>
+                <li>
+                    The Big Mac Index uses official exchange rates, which do not
+                    reflect market rates under exchange controls. The euro area is
+                    a single observation, coverage grows from 27 to 55 economies,
+                    and Brent prices are not adjusted for inflation.
+                </li>
+                <li>
+                    The separately supplied Energy Institute 2026 PDF covers
+                    2015–2025 and does not independently reproduce the full
+                    historical series used here.
+                </li>
+            </ul>
 
-            <p>
-                The findings represent statistical associations,
-                not causal effects.
-            </p>
+            <h3>Ethics</h3>
+
+            <ul>
+                <li>
+                    All data are public and aggregated at country level; no
+                    personal data are used. Each source's licence and reuse terms
+                    are recorded in the data cards.
+                </li>
+                <li>
+                    A cheap Big Mac in a crisis economy reflects exchange-rate
+                    policy, not a bargain for its residents; Venezuela and
+                    Argentina are discussed as measurement cases, not judged.
+                </li>
+                <li>
+                    Uncertainty is shown on every comparison, and figures use a
+                    colour-blind-safe palette with redundant shapes and text.
+                </li>
+                <li>
+                    The full analysis can be reproduced from the scripts with a
+                    fixed random seed; AI assistance is documented in AI_USAGE.md.
+                </li>
+            </ul>
+        </section>
+
+        <!-- 8. References -->
+        <section>
+            <h2>References</h2>
+
+            <ol class="references">
+                <li>
+                    The Economist. <em>The Big Mac index</em> (data and
+                    methodology).
+                    <a href="https://github.com/TheEconomist/big-mac-data">github.com/TheEconomist/big-mac-data</a>
+                </li>
+                <li>
+                    U.S. Energy Information Administration. <em>Europe Brent Spot
+                    Price FOB, daily</em>.
+                    <a href="https://www.eia.gov/dnav/pet/hist/RBRTED.htm">eia.gov/dnav/pet/hist/RBRTED.htm</a>
+                </li>
+                <li>
+                    Energy Institute (2026). <em>Statistical Review of World
+                    Energy</em>.
+                    <a href="https://www.energyinst.org/statistical-review/resources-and-data-downloads">energyinst.org/statistical-review</a>
+                </li>
+                <li>
+                    Efron, B., &amp; Tibshirani, R. J. (1993). <em>An Introduction
+                    to the Bootstrap</em>. Chapman &amp; Hall/CRC.
+                </li>
+                <li>
+                    Tufte, E. R. (2001). <em>The Visual Display of Quantitative
+                    Information</em> (2nd ed.). Graphics Press.
+                </li>
+                <li>
+                    Okabe, M., &amp; Ito, K. (2008). <em>Color Universal Design
+                    (CUD): How to make figures and presentations that are friendly
+                    to colorblind people</em>.
+                    <a href="https://jfly.uni-koeln.de/color/">jfly.uni-koeln.de/color</a>
+                </li>
+            </ol>
         </section>
 
         <section class="links">
@@ -263,6 +582,10 @@
 
             <a href="scripts/eda.ipynb">
                 EDA Notebook
+            </a>
+
+            <a href="scripts/figures.py">
+                Figure Script
             </a>
 
             <a href="PROPOSAL.md">
