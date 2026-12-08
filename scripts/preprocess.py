@@ -18,8 +18,8 @@ EI-Stats-Review-ALL-data*.xlsx         merged_dataset    canonical analysis tabl
 
 Three explicit Energy Institute paths are available:
   Default: require an original all-data workbook.
-  --allow-ei-snapshot: reuse the historical 1965–2025 processed snapshot, with disclosure.
-  --ei-source pdf: extract the published 2015–2025 oil tables directly from
+  --allow-ei-snapshot: reuse the historical 1965\u20132025 processed snapshot, with disclosure.
+  --ei-source pdf: extract the published 2015\u20132025 oil tables directly from
                    data/raw/EI_Statistical_Review_2026.pdf (or references/), then use them;
                    non-reported production and older years remain missing.
   --extract-ei-only: regenerate just the PDF-derived CSV/JSON input tables.
@@ -263,13 +263,13 @@ def extract_table(page_text: str, series: str) -> list[dict]:
         entity, values = parts[0], parts[1:12]
         if not entity or entity.startswith(("Thousand", "Back to", "Growth", "*", "Note")):
             continue
-        if not all(re.fullmatch(r"[\d,]+|[–—-]", value) for value in values):
+        if not all(re.fullmatch(r"[\d,]+|[\u2013\u2014-]", value) for value in values):
             continue
         aggregate = (entity.startswith(("Total ", "Other ", "Eastern Africa", "Western Africa", "Middle Africa"))
                      or entity in {"World", "Non-OECD", "OECD", "EU", "Europe", "Africa"})
         row = {"entity": entity, "series": series, "is_aggregate": aggregate}
         for year, value in zip(YEARS, values):
-            row[str(year)] = None if value in {"–", "—", "-"} else int(value.replace(",", ""))
+            row[str(year)] = None if value in {"\u2013", "\u2014", "-"} else int(value.replace(",", ""))
         rows.append(row)
     return rows
 
@@ -315,16 +315,16 @@ def extract_ei_pdf_tables() -> None:
                "unit": "thousand barrels per day", "production": production, "consumption": consumption}
     (output / "EI_2026_extracted_data.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Extracted {len(production)} production rows and {len(consumption)} consumption rows (2015–2025).")
+    print(f"Extracted {len(production)} production rows and {len(consumption)} consumption rows (2015\u20132025).")
 
 
 def clean_ei_pdf(bigmac_iso: set[str]) -> pd.DataFrame:
-    """Build a conservative oil balance from PDF tables covering only 2015–2025.
+    """Build a conservative oil balance from PDF tables covering only 2015\u20132025.
 
     Missing production is *unknown*, not zero. Region/aggregate rows are excluded.
-    No synthetic 1965–2014 values or euro-area aggregates are created.
+    No synthetic 1965\u20132014 values or euro-area aggregates are created.
     """
-    log("\n## 3. Energy Institute PDF-derived oil balance: 2015–2025 only")
+    log("\n## 3. Energy Institute PDF-derived oil balance: 2015\u20132025 only")
     # Regenerate the source extracts from the supplied PDF on every PDF-mode run.
     extract_ei_pdf_tables()
     pdf_dir = OUT / "ei_pdf_2026"
@@ -350,7 +350,7 @@ def clean_ei_pdf(bigmac_iso: set[str]) -> pd.DataFrame:
     df["oil_role"] = pd.Series(pd.NA, index=df.index, dtype="string")
     known = df["net_exports_kbd"].notna()
     df.loc[known, "oil_role"] = np.where(df.loc[known, "net_exports_kbd"] > 0, "exporter", "importer")
-    log(f"- PDF-derived coverage: {df['year'].min()}–{df['year'].max()}, {len(df)} economy-year rows")
+    log(f"- PDF-derived coverage: {df['year'].min()}\u2013{df['year'].max()}, {len(df)} economy-year rows")
     log(f"- Unknown production or consumption: {int((~known).sum())} rows (oil role left missing)")
     log("- No oil-role inference for earlier years, omitted economies or aggregated euro-area data")
     return df[["iso_a3", "year", "production_kbd", "consumption_kbd", "production_listed",
@@ -449,7 +449,7 @@ def main() -> None:
     parser.add_argument("--allow-ei-snapshot", action="store_true",
                         help="Explicitly reuse the committed EI extract if the original workbook is missing")
     parser.add_argument("--ei-source", choices=["workbook", "pdf"], default="workbook",
-                        help="Use the original all-data workbook or PDF-derived 2015–2025 data")
+                        help="Use the original all-data workbook or PDF-derived 2015\u20132025 data")
     parser.add_argument("--extract-ei-only", action="store_true",
                         help="Extract the Energy Institute PDF tables without running Big Mac/Brent preprocessing")
     args = parser.parse_args()
