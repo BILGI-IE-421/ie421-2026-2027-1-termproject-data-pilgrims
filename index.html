@@ -1,493 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#122f29"><title>Oil markets &amp; the Big Mac · Data Pilgrims</title><style>@font-face{font-family:"Instrument Serif";src:url(scripts/fonts/InstrumentSerif.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Instrument Serif";src:url(scripts/fonts/InstrumentSerif-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:"DM Sans";src:url(scripts/fonts/DMSans.ttf) format("truetype");font-weight:100 1000;font-style:normal;font-display:swap}:root{--bg:#faf8f2;--paper:#fffefa;--ink:#122f29;--sub:#4b5c55;--muted:#62726a;--line:#cbd2c7;--accent:#b34228;--mint:#e6ebdf;--display:"Instrument Serif",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"Courier New",monospace}
+*{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.56 var(--sans)}a{color:inherit;text-underline-offset:4px}button,select{font:inherit;color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d06a36;outline-offset:3px}.wrap{width:min(1320px,90%);margin:auto}.mast{position:sticky;top:0;z-index:4;background:#faf8f2f7;border-bottom:1px solid var(--line)}.mast .wrap,.brand,nav,.actions,.figtop,.topic,.chapter,.endline{display:flex;align-items:center}.mast .wrap{height:68px;justify-content:space-between}.brand{gap:11px;font-size:20px;letter-spacing:-.8px;text-decoration:none;font-weight:750}.mark{display:inline-flex;gap:3px;align-items:end;height:25px;width:25px;transform:skewY(-13deg)}.mark i{width:6px;height:58%;background:var(--ink)}.mark i:nth-child(2){height:90%}.mark i:nth-child(3){height:72%;background:var(--accent)}nav{gap:28px;font-size:14px}nav a{text-decoration:none;font-weight:620}nav a:hover,.textlink:hover{color:var(--accent)}.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:6%;padding:54px 0 48px}.kicker,.tag,.topic,.minor,.archive{font:700 11px/1.45 var(--mono);text-transform:uppercase;letter-spacing:1.6px}.kicker{color:var(--accent);margin:0 0 21px}.kicker:before{content:"";display:inline-block;width:27px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);font-weight:400}h1{font-size:clamp(74px,7.6vw,114px);line-height:.9;letter-spacing:-.047em}h1 em{color:var(--accent);font-weight:400} .lead{max-width:505px;margin-top:25px;font-size:clamp(17px,1.48vw,22px);color:var(--sub);line-height:1.5}.actions{gap:20px;flex-wrap:wrap;margin-top:30px}.primary,.textlink,.zoom,.jump{font-weight:650;text-decoration:none;font-size:14px}.primary{background:var(--ink);color:white;padding:12px 18px;border-radius:3px}.primary span,.textlink span{margin-left:8px}.primary:hover{background:#225044}.textlink{border-bottom:1px solid var(--line);padding:4px 0}
+.plate{position:relative;isolation:isolate;overflow:hidden;min-height:404px;display:grid;place-items:center;background:#183a31;color:#f6f4e3}.plate:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 101% 123%,transparent 0 18px,#b7d4aa22 19px,transparent 20px 30px),linear-gradient(45deg,transparent 55%,#8aab7e15)}.plate:after{content:"";position:absolute;inset:14px;pointer-events:none;border:1px solid #c5d5be36}.archive{position:absolute;left:26px;top:24px;font-size:9px;letter-spacing:1.5px;color:#ccdac8}.platefoot{position:absolute;inset:auto 26px 23px auto;font:10px var(--mono);color:#d6e0cd;letter-spacing:1px}.slip{position:relative;transform:rotate(-6deg);width:62%;min-width:235px;max-width:322px;background:#f5edd8;color:#2f332a;padding:20px 25px 18px;box-shadow:7px 13px 0 #0a211b60}.slip:after{position:absolute;content:"";left:0;right:0;bottom:-7px;height:8px;background:linear-gradient(135deg,#f5edd8 25%,transparent 25%) -6px 0/12px 14px,linear-gradient(225deg,#f5edd8 25%,transparent 25%) -6px 0/12px 14px}.slip-top,.ticketline,.ticketend{display:flex;justify-content:space-between;align-items:center;gap:6px;font:600 10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.7px}.slip-top{border-bottom:3px double #6b715f;padding-bottom:8px}.slip h2{font-size:48px;line-height:1;letter-spacing:-2px;padding-top:14px}.slip .product{font:11px/1.5 var(--mono);margin:3px 0 15px}.ticketline{border-top:1px dashed #999782;padding:6px 0}.ticketline b{font:400 37px/1.1 var(--display);letter-spacing:-.8px}.ticketend{border-top:3px double #6b715f;padding-top:10px;font-size:8.5px}.barcode{height:20px;width:47%;background:repeating-linear-gradient(90deg,#343c31 0 2px,transparent 2px 4px,#343c31 4px 5px,transparent 5px 8px,#343c31 8px 12px,transparent 12px 14px,#343c31 14px 15px,transparent 15px 19px)}
+.stats{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}.stat{padding:0 18%;border-left:1px solid var(--line)}.stat:first-child{padding-left:0;border:0}.stat b{font:400 clamp(35px,3.7vw,58px)/1 var(--display);letter-spacing:-1.5px;white-space:nowrap}.stat span{display:block;color:var(--sub);font-size:13px;margin-top:5px}.section{padding:66px 0;border-bottom:1px solid var(--line)}.chapter{gap:18px;margin-bottom:24px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.chapter h2,.conclusion h2{font-size:clamp(40px,4.2vw,68px);line-height:1;letter-spacing:-.035em}.tag,.minor{color:var(--muted)}.chapter .tag{font-size:10px}.overview{display:grid;grid-template-columns:1.05fr 1fr;gap:8%}.overview h2{font-size:clamp(36px,3.3vw,53px);line-height:1.05;letter-spacing:-.025em;margin:10px 0 16px}.overview p{color:var(--sub);max-width:54ch}.questionlist{list-style:none;margin:0;padding:0}.questionlist a{display:grid;grid-template-columns:35px 1fr 16px;gap:12px;text-decoration:none;padding:16px 4px;border-bottom:1px solid var(--line);align-items:baseline;font-size:16px}.questionlist li:first-child a{border-top:1px solid var(--line)}.questionlist a:hover{color:var(--accent)}.questionlist small{font:700 11px var(--mono);color:var(--accent)}.topic{color:var(--accent);letter-spacing:1px;margin-bottom:9px}.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:0 5px;margin-bottom:20px}.tabs button{padding:10px 16px 12px;background:none;border:0;border-bottom:3px solid transparent;color:var(--sub);font-size:14px;font-weight:650}.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}.tabs button:hover{background:#eeeae1}.tabpanel[hidden]{display:none}.figtop{justify-content:space-between;gap:10px;align-items:flex-start;margin:22px 0 15px}.figtop h3,.inter h3{font-size:clamp(33px,3.2vw,50px);line-height:1.06;letter-spacing:-.025em}.zoom,.jump{background:transparent;border:1px solid var(--line);padding:7px 12px;border-radius:3px;white-space:nowrap}.zoom:hover,.jump:hover{background:var(--mint)}.finding{display:grid;grid-template-columns:minmax(0,2.8fr) minmax(220px,1fr);align-items:start;border:1px solid var(--line);background:#fff}.finding img{width:100%;display:block}.figure-aside{border-left:1px solid var(--line);padding:24px 21px;align-self:stretch;background:#edf0e7;color:var(--ink)}.figure-aside .tag{color:var(--ink)}.take{font-size:18px;line-height:1.42;font-weight:550;margin:12px 0}.caption{font-size:12px;line-height:1.55;color:var(--sub)}details{border-bottom:1px solid var(--line)}summary{display:list-item;padding:14px 2px;cursor:pointer;font-weight:650}summary:hover{color:var(--accent)}details p,details li{color:var(--sub)}details p{max-width:86ch;margin:0 0 14px}.inter{border:1px solid var(--line);background:#fff;margin:20px 0 32px}.inter:last-child{margin-bottom:0}.interhead{padding:24px 26px 18px;border-bottom:1px solid var(--line);background:#f0f1e8}.interhead p{margin-top:9px;max-width:78ch;color:var(--sub)}.embed{width:100%;height:630px;border:0;display:block;background:#fff}.embed.bubble{height:905px}.conclusion{background:var(--ink);color:var(--bg)}.conclusion .wrap{display:grid;grid-template-columns:.92fr 1fr;gap:8%;align-items:center;padding-block:55px}.conclusion .minor{color:#c7d7b9}.conclusion h2{margin-top:10px}.conclusion p{color:#edf2e7}.conclusion p+p{margin-top:12px}.methods{display:grid;grid-template-columns:1.3fr 1fr;align-items:start;gap:7%}.methods h3{font-size:30px;line-height:1.1;margin:10px 0 12px}.methods ul,.methods ol{padding-left:20px}.methods li{margin-bottom:9px}.resources a{display:flex;justify-content:space-between;gap:15px;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.resources a:hover{color:var(--accent)}.resources small{font:11px var(--mono);color:var(--muted);align-self:center}.endline{justify-content:space-between;gap:12px;padding:24px 0;color:var(--sub);font-size:13px}.skip{position:absolute;left:10px;top:-100px;background:white;padding:10px;z-index:10}.skip:focus{top:8px}dialog{width:min(96vw,1500px);max-width:96vw;height:92vh;border:0;padding:0;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#0d211cbb}.modalbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px;border-bottom:1px solid var(--line)}.modalbar div{display:flex;gap:8px}.zoomview{overflow:auto;height:calc(100% - 58px);background:white;text-align:center}.zoomview img{width:100%;height:100%;object-fit:contain}.zoomview.full img{width:auto;height:auto;max-width:none;display:block}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:6;pointer-events:none}.progress i{display:block;height:100%;width:0;background:var(--accent)}
+.ticketline span small{display:block;font:500 9px var(--mono);letter-spacing:.4px;color:#6b715f;text-transform:none}
+.backdrop .intro{max-width:78ch;color:var(--sub);margin-bottom:18px}.backdrop .chapter h2{font-size:clamp(34px,3.4vw,54px)}.stripwrap{border:1px solid var(--line);background:#fff;padding:14px 10px 4px}.brentline{width:100%;height:auto;display:block}.brentline .ax{font:12px var(--sans);fill:#62726a}.brentline .note{font:13px var(--sans);fill:#4b5c55}.brentline .note.strong{font:600 15px var(--sans);fill:#122f29}.brentline .note.accent{fill:#b34228;font-weight:600}.brentline circle:focus,.brentline circle:hover{stroke-width:3;outline:none}.backdrop .caption{margin-top:10px}
+.step{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;padding-top:12px}.stepno{font:400 64px/1 var(--display);color:var(--accent);opacity:.85;padding-top:26px;letter-spacing:-2px}
+.bridge{margin:46px auto 30px;max-width:720px;text-align:center;font:italic 400 clamp(24px,2.3vw,34px)/1.25 var(--display);color:var(--ink)}.bridge:before{content:"";display:block;width:1px;height:46px;background:var(--line);margin:0 auto 18px}
+.pairnote{margin-top:14px!important;padding:12px 16px;border-left:3px solid var(--accent);background:#fffefa}
+.conclusion p b{color:#f5edd8;font-weight:650}
+@media(max-width:900px){.step{grid-template-columns:1fr}.stepno{font-size:44px;padding-top:10px}}
+@media print{.progress,.bridge:before{display:none}}
+@media(max-width:900px){.hero{gap:4%}.plate{min-height:350px}.finding{grid-template-columns:1fr}.figure-aside{border-left:0;border-top:1px solid var(--line);padding:15px 18px}.take{margin:6px 0 9px}.stat{padding:0 13%}.tabs button{padding-inline:10px}}
+@media(max-width:680px){html{scroll-padding-top:72px}.wrap{width:91%}.mast .wrap{height:55px}.brand{font-size:17px;gap:7px}.mark{transform:scale(.8) skewY(-13deg);transform-origin:left center;width:21px}nav{gap:14px;font-size:12px}.hero{grid-template-columns:1fr;padding:34px 0 24px;gap:26px}h1{font-size:clamp(70px,15vw,96px)}.kicker{font-size:10px;margin-bottom:15px}.lead{margin-top:18px;font-size:17px}.actions{margin-top:22px}.plate{min-height:315px}.slip{padding:16px 19px;max-width:265px}.slip h2{font-size:42px}.ticketline b{font-size:32px}.archive{font-size:8px;left:20px;top:17px}.platefoot{bottom:15px;right:20px;font-size:8px}.stats{grid-template-columns:repeat(2,1fr);gap:16px 0;padding:20px 0}.stat:nth-child(3){border-left:0;padding-left:0}.stat span{font-size:12px}.section{padding:38px 0}.overview,.methods,.conclusion .wrap{grid-template-columns:1fr;gap:24px}.chapter{margin-bottom:16px;gap:6px}.topic,.tag{font-size:10px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{text-align:left}.figtop{flex-wrap:wrap}.zoom,.jump{font-size:12px}.interhead{padding:17px}.conclusion .wrap{padding-block:38px}.endline{font-size:11px}.modalbar{padding:7px 9px}.modalbar div{gap:4px}.zoomview{height:calc(100% - 50px)}}
+@media print{.mast,nav,.actions,.tabs,.zoom,.skip,.endline,dialog{display:none!important}.tabpanel[hidden]{display:block!important}.wrap{width:100%}.section{padding:20px 0}.finding,.overview,.methods{display:block}.figtop,.interhead{break-after:avoid}.finding{break-inside:avoid}.figure-aside{padding:8px;border:0}.hero{padding:14px 0}.plate{min-height:300px}.conclusion .wrap{color:#122f29}.conclusion p{color:inherit}}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+.tickets{list-style:none;margin:0;padding:0;display:grid;gap:18px;align-content:center}
+.tickets a{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:18px;background:#f5edd8;padding:20px 22px 20px 0;text-decoration:none;filter:drop-shadow(0 6px 8px #122f291f);transition:transform .2s}
+.tickets b{font:400 40px/1 var(--display);color:var(--accent);text-align:center;border-right:2px dashed #122f2955}
+.tickets li:nth-child(1) a{transform:rotate(-.8deg)}.tickets li:nth-child(2) a{transform:rotate(.7deg)}.tickets li:nth-child(3) a{transform:rotate(-.4deg)}
+.tickets li a:hover,.tickets li a:focus-visible{transform:none}
+.pairbtn{margin-top:12px;font-weight:650;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+#pair{height:fit-content;max-width:min(560px,92vw);border:0;border-radius:16px;padding:26px 28px;background:#fffefa;color:var(--ink);box-shadow:0 24px 60px #0006}
+#pair::backdrop{background:#122f29b3}
 
-    <title>Data Pilgrims | IE 421</title>
-
-    <style>
-        :root {
-            --navy: #17365D;
-            --text: #273444;
-            --muted: #64748B;
-            --border: #E2E8F0;
-            --background: #F8FAFC;
-            --highlight: #F1F5F9;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--background);
-            color: var(--text);
-            margin: 0;
-            line-height: 1.7;
-        }
-
-        header {
-            background: var(--navy);
-            color: white;
-            padding: 64px 24px;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: clamp(26px, 4vw, 40px);
-            max-width: 950px;
-            margin: 0 auto 16px;
-            line-height: 1.25;
-        }
-
-        header p {
-            opacity: 0.85;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        section {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 28px;
-        }
-
-        h2 {
-            color: var(--navy);
-            margin-top: 0;
-        }
-
-        h3 {
-            color: var(--text);
-            margin-bottom: 8px;
-        }
-
-        .rq-label {
-            display: block;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 4px;
-        }
-
-        .figure {
-            width: 100%;
-            height: auto;
-            display: block;
-            margin: 20px auto;
-        }
-
-        .embed {
-            width: 100%;
-            border: 0;
-            display: block;
-            margin: 20px auto;
-        }
-
-        .takeaway {
-            background: var(--highlight);
-            border-left: 4px solid var(--navy);
-            padding: 10px 16px;
-            font-weight: bold;
-            margin: 8px 0 16px;
-        }
-
-        .caption {
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .questions li {
-            margin-bottom: 8px;
-        }
-
-        .references li {
-            margin-bottom: 8px;
-            font-size: 15px;
-        }
-
-        .links a {
-            display: inline-block;
-            margin-right: 20px;
-            color: var(--navy);
-            font-weight: bold;
-        }
-
-        footer {
-            text-align: center;
-            color: var(--muted);
-            padding: 24px;
-            font-size: 14px;
-        }
-
-        @media (max-width: 600px) {
-            section {
-                padding: 18px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <p>IE 421 — Data Science for Engineers</p>
-
-        <h1>
-            When Oil Markets Shake, Do Burgers Tell a Different Story?
-            A Big Mac Index Analysis
-        </h1>
-
-        <p>IE421 Project | Data Pilgrims</p>
-    </header>
-
-    <main>
-
-        <!-- 1. Opening hook -->
-        <section>
-            <h2>A $7.92 burger that cost 67 cents three years later</h2>
-
-            <p>
-                In July 2012 a Big Mac in Venezuela cost $7.92 at the official
-                exchange rate, about twice the American price. In July 2015
-                the same burger cost $0.67, 84% below the American price.
-                The burger had not changed; the currency had, and the
-                Venezuelan economy runs on oil.
-            </p>
-
-            <p>
-                The Economist's Big Mac Index is often taught as a simple test
-                of purchasing power parity: if a Big Mac is cheaper in US
-                dollars than in the United States, the local currency looks
-                undervalued. But the index compares slow-moving menu prices
-                with fast-moving exchange rates, and oil prices move the
-                currencies of oil exporters and importers in different
-                directions. If oil shocks leak into the index, it may be
-                measuring the oil market rather than purchasing power.
-            </p>
-        </section>
-
-        <!-- 2. The three questions -->
-        <section>
-            <h2>Three questions</h2>
-
-            <ol class="questions">
+/* charts sit on the page itself, without white boxes around them */
+.finding{background:transparent;border:0;border-block:1px solid var(--line)}
+.finding img,.stripwrap svg{mix-blend-mode:multiply}
+.figure-aside,.interhead,.inter,.stripwrap,.embed{background:transparent}
+.inter{border-inline:0}
+</style></head><body id="top">
+<a class="skip" href="#story">Skip to the report</a><div class="progress" aria-hidden="true"><i></i></div><header class="mast"><div class="wrap"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Data Pilgrims</a><nav aria-label="Report navigation"><a href="#findings">Findings</a><a href="#backdrop">Oil backdrop</a><a href="#explore">Explore</a><a href="#methods">Methods</a></nav></div></header>
+<main><div class="wrap"><section class="hero" id="story"><div><h1>Oil markets<br>&amp; the <em>Big Mac.</em></h1><p class="lead">When oil prices swing, what happens to the price of a Big Mac around the world?</p><div class="actions"><a class="primary" href="#findings">Read the findings <span aria-hidden="true">↓</span></a><a class="textlink" href="#explore">Explore the data <span aria-hidden="true">↓</span></a></div></div>
+<div class="plate"><span class="archive">Big Mac Index / Price archive</span><div class="slip"><div class="slip-top"><span>Country record</span><span>VEN</span></div><h2>Venezuela</h2><p class="product">1 × Big Mac, priced in USD</p><div class="ticketline"><span>Jan 2015<small>132 Bs ÷ 52</small></span><b>$2.53</b></div><div class="ticketline"><span>Jul 2015<small>132 Bs ÷ 197</small></span><b>$0.67</b></div><div class="ticketend"><span>Same menu price. New FX rate.</span><span class="barcode" aria-hidden="true"></span></div></div><span class="platefoot">SOURCE / THE ECONOMIST</span></div></section>
+<div class="stats" aria-label="Dataset coverage"><div class="stat"><b>2000-26</b><span>Study period</span></div><div class="stat"><b>55</b><span>Economies</span></div><div class="stat"><b>45</b><span>Big Mac editions</span></div><div class="stat"><b>2,011</b><span>Economy-edition observations</span></div></div>
+<section class="section overview"><div><h2>Same burger, different currencies.</h2><p>In January 2015 a Big Mac in Venezuela cost 132 bolívares. Six months later it still cost 132 bolívares, yet its dollar price fell from $2.53 to $0.67. The menu did not change. The official exchange rate used to convert it moved from 52 to 197 bolívares per dollar. The Big Mac Index always mixes two things, local menu prices and exchange rates. We asked where oil fits into that mix.</p></div><ol class="tickets"><li><a href="#figure-1"><b>1</b><span>Do gaps move with Brent in calm and volatile markets?</span></a></li><li><a href="#figure-2"><b>2</b><span>Has the oil-valuation relationship changed over time?</span></a></li><li><a href="#figure-3"><b>3</b><span>How do oil exporters and importers compare, as oil gets more expensive and in today's market?</span></a></li></ol></section>
+<section class="section backdrop" id="backdrop"><div class="chapter"><div><h2>Where was oil when each Big Mac was priced?</h2></div></div><p class="intro">Each dot is the 30-day average Brent price before a Big Mac edition. Red dots sit above $90. The shaded corner on the right is today's market: every edition since 2023 falls between $62 and $84, inside or near the $70-85 band. Keep this picture in mind, because the "expensive oil" years and today's years tell different stories.</p><div class="stripwrap"><svg viewBox="0 0 1200 330" role="img" aria-labelledby="brent-title brent-desc" class="brentline"><title id="brent-title">Brent price before each Big Mac edition, 2000 to 2026</title><desc id="brent-desc">Brent rose above $90 mainly in 2008 and 2011 to 2014, fell below $60 in 2015 to 2017 and 2020, and has stayed between $62 and $84 in every edition since 2023.</desc><rect x="1009.5" y="26" width="166.5" height="260" fill="#f1ead8"/><rect x="52" y="128.1" width="1124" height="27.9" fill="#b34228" opacity=".07"/><text x="44" y="290.0" text-anchor="end" class="ax">$0</text><text x="44" y="234.3" text-anchor="end" class="ax">$30</text><line x1="52" x2="1176" y1="174.6" y2="174.6" stroke="#9aa79a" stroke-dasharray="5 4"/><text x="44" y="178.6" text-anchor="end" class="ax">$60</text><line x1="52" x2="1176" y1="118.9" y2="118.9" stroke="#9aa79a" stroke-dasharray="5 4"/><text x="44" y="122.9" text-anchor="end" class="ax">$90</text><text x="44" y="67.1" text-anchor="end" class="ax">$120</text><text x="52.0" y="308" text-anchor="middle" class="ax">2000</text><text x="135.3" y="308" text-anchor="middle" class="ax">2002</text><text x="218.5" y="308" text-anchor="middle" class="ax">2004</text><text x="301.8" y="308" text-anchor="middle" class="ax">2006</text><text x="385.0" y="308" text-anchor="middle" class="ax">2008</text><text x="468.3" y="308" text-anchor="middle" class="ax">2010</text><text x="551.5" y="308" text-anchor="middle" class="ax">2012</text><text x="634.9" y="308" text-anchor="middle" class="ax">2014</text><text x="718.1" y="308" text-anchor="middle" class="ax">2016</text><text x="801.4" y="308" text-anchor="middle" class="ax">2018</text><text x="884.6" y="308" text-anchor="middle" class="ax">2020</text><text x="967.9" y="308" text-anchor="middle" class="ax">2022</text><text x="1051.1" y="308" text-anchor="middle" class="ax">2024</text><text x="1134.4" y="308" text-anchor="middle" class="ax">2026</text><polyline points="62.4,234.4 104.0,241.1 145.6,241.5 187.2,229.2 232.3,223.8 277.4,195.8 301.8,179.9 315.5,153.1 343.4,170.2 360.6,160.9 402.4,55.4 447.4,158.4 468.3,148.3 489.0,147.3 530.6,75.1 551.5,85.9 572.3,109.6 593.3,82.7 613.9,94.8 634.9,80.4 655.5,78.5 676.5,171.8 697.1,171.9 718.1,216.2 738.8,196.5 759.8,186.8 780.4,200.2 801.4,166.5 822.0,147.8 843.0,179.5 864.5,166.4 886.1,159.7 905.3,210.8 926.3,192.7 946.9,149.6 967.9,147.4 988.5,58.4 1009.5,136.8 1030.1,147.0 1051.1,141.9 1071.8,132.9 1092.8,148.7 1113.4,153.6 1134.4,170.1 1155.0,129.9" fill="none" stroke="#122f29" stroke-width="2" stroke-linejoin="round"/><circle cx="62.4" cy="234.4" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>April 2000 edition: Brent $28</title></circle><circle cx="104.0" cy="241.1" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>April 2001 edition: Brent $24</title></circle><circle cx="145.6" cy="241.5" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>April 2002 edition: Brent $24</title></circle><circle cx="187.2" cy="229.2" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>April 2003 edition: Brent $31</title></circle><circle cx="232.3" cy="223.8" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>May 2004 edition: Brent $33</title></circle><circle cx="277.4" cy="195.8" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>June 2005 edition: Brent $49</title></circle><circle cx="301.8" cy="179.9" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2006 edition: Brent $57</title></circle><circle cx="315.5" cy="153.1" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>May 2006 edition: Brent $72</title></circle><circle cx="343.4" cy="170.2" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2007 edition: Brent $62</title></circle><circle cx="360.6" cy="160.9" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>June 2007 edition: Brent $67</title></circle><circle cx="402.4" cy="55.4" r="5.5" fill="#b34228" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>June 2008 edition: Brent $124</title></circle><circle cx="447.4" cy="158.4" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2009 edition: Brent $69</title></circle><circle cx="468.3" cy="148.3" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2010 edition: Brent $74</title></circle><circle cx="489.0" cy="147.3" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2010 edition: Brent $75</title></circle><circle cx="530.6" cy="75.1" r="5.5" fill="#b34228" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2011 edition: Brent $114</title></circle><circle cx="551.5" cy="85.9" r="5.5" fill="#b34228" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2012 edition: Brent $108</title></circle><circle cx="572.3" cy="109.6" r="5.5" fill="#b34228" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2012 edition: Brent $95</title></circle><circle cx="593.3" cy="82.7" r="5.5" fill="#b34228" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2013 edition: Brent $109</title></circle><circle cx="613.9" cy="94.8" r="5.5" fill="#b34228" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2013 edition: Brent $103</title></circle><circle cx="634.9" cy="80.4" r="5.5" fill="#b34228" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2014 edition: Brent $111</title></circle><circle cx="655.5" cy="78.5" r="5.5" fill="#b34228" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2014 edition: Brent $112</title></circle><circle cx="676.5" cy="171.8" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2015 edition: Brent $61</title></circle><circle cx="697.1" cy="171.9" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2015 edition: Brent $61</title></circle><circle cx="718.1" cy="216.2" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2016 edition: Brent $38</title></circle><circle cx="738.8" cy="196.5" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2016 edition: Brent $48</title></circle><circle cx="759.8" cy="186.8" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2017 edition: Brent $53</title></circle><circle cx="780.4" cy="200.2" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2017 edition: Brent $46</title></circle><circle cx="801.4" cy="166.5" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2018 edition: Brent $64</title></circle><circle cx="822.0" cy="147.8" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2018 edition: Brent $74</title></circle><circle cx="843.0" cy="179.5" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2019 edition: Brent $57</title></circle><circle cx="864.5" cy="166.4" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2019 edition: Brent $64</title></circle><circle cx="886.1" cy="159.7" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2020 edition: Brent $68</title></circle><circle cx="905.3" cy="210.8" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2020 edition: Brent $41</title></circle><circle cx="926.3" cy="192.7" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2021 edition: Brent $50</title></circle><circle cx="946.9" cy="149.6" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2021 edition: Brent $73</title></circle><circle cx="967.9" cy="147.4" r="4" fill="#fffefa" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2022 edition: Brent $75</title></circle><circle cx="988.5" cy="58.4" r="5.5" fill="#b34228" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2022 edition: Brent $123</title></circle><circle cx="1009.5" cy="136.8" r="5.5" fill="#122f29" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2023 edition: Brent $80</title></circle><circle cx="1030.1" cy="147.0" r="5.5" fill="#122f29" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2023 edition: Brent $75</title></circle><circle cx="1051.1" cy="141.9" r="5.5" fill="#122f29" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2024 edition: Brent $78</title></circle><circle cx="1071.8" cy="132.9" r="5.5" fill="#122f29" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2024 edition: Brent $82</title></circle><circle cx="1092.8" cy="148.7" r="5.5" fill="#122f29" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2025 edition: Brent $74</title></circle><circle cx="1113.4" cy="153.6" r="5.5" fill="#122f29" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2025 edition: Brent $71</title></circle><circle cx="1134.4" cy="170.1" r="5.5" fill="#122f29" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>January 2026 edition: Brent $62</title></circle><circle cx="1155.0" cy="129.9" r="5.5" fill="#122f29" stroke="#122f29" stroke-width="1.4" tabindex="0"><title>July 2026 edition: Brent $84</title></circle><text x="579.4" y="48.3" text-anchor="middle" class="note">2011-14: almost every edition above $90</text><text x="1089.3" y="48.3" text-anchor="middle" class="note strong">Since 2023: $62-84</text><text x="1089.3" y="66.9" text-anchor="middle" class="note">today's market</text><text x="724.9" y="122.1" text-anchor="middle" class="note accent">$70-85 band</text></svg></div><p class="caption">Source: U.S. EIA Europe Brent spot price (also on FRED as DCOILBRENTEU), nominal USD. Hover or focus a dot for its value.</p></section><section id="findings" class="section"><div class="chapter"><h2>What the data show</h2></div><article class="step" id="figure-1"><div class="stepno" aria-hidden="true">01</div><div class="stepbody"><div class="figtop"><div><h3>When Brent moves, Big Mac gaps tend to move with it</h3></div><button class="zoom" data-figure="1">Enlarge chart ↗</button></div><div class="finding"><img id="img-1" alt="Scatterplot of Brent oil-price changes against Big Mac valuation-gap changes, one point per edition, with trend lines and 95% confidence bands for calm and high-movement intervals" src="visuals/figure1.png?v=12085"><aside class="figure-aside"><p class="take">A +10% Brent move goes with about +2.6 points of gap change in calm intervals and +1.0 in volatile ones. The two intervals overlap.</p><p class="caption">Figure 1. Sources: The Economist Big Mac Index, EIA Brent. High-movement intervals are above the median standardized absolute Brent change.</p></aside></div><details><summary>Analysis and interpretation</summary><p>Each point is one Big Mac edition, with the valuation-gap change averaged over the economies that appear in consecutive editions. Both lines slope upwards (calm: 95% CI 1.0 to 4.7; high-movement: 0.2 to 1.7). The intervals overlap, so the data do not separate calm and volatile oil markets.</p><p>Brent and the index are both quoted in US dollars. When the dollar weakens, oil tends to look more expensive and so does a Big Mac abroad, so part of this co-movement may come from the dollar cycle rather than from oil itself.</p><p><strong>Why it matters.</strong> Right after a large oil move, a country's gap is a mix of purchasing power and market conditions, and is best read with that in mind.</p></details></div></article><p class="bridge">Is this a stable pattern, or a story about one period?</p><article class="step" id="figure-2"><div class="stepno" aria-hidden="true">02</div><div class="stepbody"><div class="figtop"><div><h3>Oil swings move the index less than they used to</h3></div><button class="zoom" data-figure="2">Enlarge chart ↗</button></div><div class="finding"><img id="img-2" alt="Line chart of the rolling ten-edition slope between Brent changes and valuation-gap changes, with a 95% bootstrap band, from 2005 to 2024" src="visuals/figure2.png?v=12085"><aside class="figure-aside"><p class="take">Before 2015 a +10% Brent move went with +1.3 to +3.3 points of gap change. In windows from 2017 on, the figure is close to zero.</p><p class="caption">Figure 2. Sources: The Economist Big Mac Index, EIA Brent. Windows overlap, so neighbouring points are not independent.</p></aside></div><details><summary>Analysis and interpretation</summary><p>The slope from Figure 1 is re-estimated in every window of ten consecutive editions (about five years) and drawn at the window's centre. It peaks at +3.3 points in the 2009-2014 window and sits at −0.5 points in the latest window (2022-2026, 95% CI −1.2 to +0.5). Eight- and twelve-edition windows show the same shape.</p><p><strong>Why it matters.</strong> The co-movement in Figure 1 belongs mostly to the 2000s and early 2010s. It is a weak guide to how today's index reacts to oil.</p></details></div></article><p class="bridge">Oil swings matter less for how gaps change. Does it still matter <em>which</em> countries sell oil?</p><article class="step" id="figure-3"><div class="stepno" aria-hidden="true">03</div><div class="stepbody"><div class="figtop"><div><h3>Oil exporters and importers largely overlap</h3></div><button class="zoom" data-figure="3">Enlarge chart ↗</button></div><div class="finding"><img id="img-3" alt="Two histograms on a shared log scale showing the distribution of valuation gaps for oil exporters and oil importers, with medians and 95% confidence bands" src="visuals/figure3.png?v=12085"><aside class="figure-aside"><p class="take">Over 26 years, knowing whether a country exports oil tells you little about how cheap its Big Mac is.</p><p class="caption">Figure 3. Sources: The Economist Big Mac Index, Energy Institute. Intervals resample whole economies; 8 economies change oil role over time.</p></aside></div><details><summary>Analysis and interpretation</summary><p>Most Big Macs are cheaper than in the United States. The exporters' median gap is −17% and the importers' −24%: a difference of 7 percentage points whose 95% interval runs from −8 to +23. Oil role accounts for about 2% of the variance in gaps. The log scale treats −50% and +100% as equally far from parity. The tails are real economies, such as Norway (expensive) and Venezuela in 2015-2016, when its official exchange rate was far from market rates.</p></details></div></article><p class="bridge">The overlap is wide across 26 years. Does it narrow when oil is expensive, or in today's market?</p><article class="step" id="figure-4"><div class="stepno" aria-hidden="true">04</div><div class="stepbody"><div class="figtop"><div><h3>In today's $62-84 market, exporters sit closer to parity</h3></div><button class="zoom" data-figure="4">Enlarge chart ↗</button></div><div class="finding"><img id="img-4" alt="Box plots of exporter and importer valuation gaps in three Brent price bands and in the 2023 to 2026 editions, with Venezuela and Argentina marked" src="visuals/figure4.png?v=12085"><aside class="figure-aside"><p class="take">Above $90 the exporters' lead mostly reflects Venezuela and Argentina (16 points, 5 without them). Since 2023 the lead is about 15 points and stays near 14 without them.</p><p class="caption">Figure 4. Sources: The Economist Big Mac Index, EIA Brent, Energy Institute. The three bands were fixed in advance; the shaded group collects every edition from 2023 on. Brent is not inflation-adjusted.</p></aside></div><details><summary>Analysis and interpretation</summary><p>In the three pre-set bands, the exporters' median sits 3 points above the importers' below $60, 8 points above at $60-90 and 16 points above beyond $90 (95% CI 10 to 35). Seven of the nine editions above $90 come from 2011-2014, and without Venezuela and Argentina that lead shrinks to 5 points. Both economies ran controlled official exchange rates for long stretches.</p><p>The shaded group answers a different question: what does the split look like in the market we live in now? Across the eight editions since 2023 (Brent $62-84), exporters lead by 15 points (95% CI 12 to 17), and by 14 points without Venezuela and Argentina (95% CI 12 to 17).</p><p><strong>Why it matters.</strong> The high-oil gap rests on two special cases, while the recent gap is spread across many exporters. Eight editions is a short window, so we read this as a pattern worth watching rather than a settled result.</p></details></div></article></section><section class="section" id="explore"><div class="chapter"><h2>Explore the data</h2></div><article class="inter"><div class="interhead"><h3>Follow any economy through the oil cycles</h3><p><strong>Figure 5.</strong> Pick a few economies and watch their gaps through the price swings of 2008, 2011-14 and 2022. The two thick lines are the exporter and importer medians; the distance between them peaked at 41 points in 2012.</p></div><iframe title="Compare economies across editions" id="frame-5" class="embed " src="visuals/interactive_explorer.html?v=12085"></iframe></article><article class="inter"><div class="interhead"><h3>Oil exporters sit closer to parity, especially in recent years</h3><p><strong>Figure 6.</strong> Press Play to move through the years. Each bubble is an economy sized by its oil consumption; the dashed trend line shows the direction across all economies, so the eye follows the pattern instead of the largest bubbles. The rank correlation stays weak for most of the period (about 0.10 on average up to 2022) and is highest from 2023 on (about 0.32), the same years in which Figure 4 shows exporters ahead.</p><button type="button" class="pairbtn" id="pairopen">Figure 2 and Figure 6 ask different questions</button></div><iframe title="Follow the oil balance, year by year" id="frame-6" class="embed bubble" src="visuals/oil_bubbles.html?v=12085"></iframe></article></section></div><section class="conclusion"><div class="wrap"><div><h2>The swing faded. The gap stayed.</h2></div><div><p><b>Swings.</b> In the 2000s and early 2010s, Big Mac gaps tended to move with Brent. Since about 2017 that co-movement is close to zero, and part of the earlier link may reflect the US dollar cycle.</p><p><b>Roles.</b> Over 26 years, exporters and importers overlap almost entirely. The large "expensive oil" gap mostly reflects Venezuela and Argentina. In today's $62-84 market, exporters sit about 14 points closer to parity, a recent pattern worth watching.</p><p><b>For readers of the index.</b> Before reading a country's Big Mac gap as a purchasing-power signal, check its exchange-rate regime first. The oil price alone tells you little.</p></div></div></section>
+<section class="wrap section" id="methods"><div class="chapter"><h2>Methods &amp; sources</h2></div><div class="methods"><div><details open><summary>How to read a valuation gap</summary><p>A gap of −24% means the local Big Mac, converted to US dollars, costs 24% less than the US Big Mac. Zero means the prices match. Differences between gaps are expressed in percentage points.</p></details><details><summary>Data and sampling</summary><p>We combine The Economist's Big Mac Index, daily Brent crude prices from the U.S. Energy Information Administration (EIA), and country oil production and consumption from the Energy Institute. The merged panel holds 2,011 economy-edition observations: 55 economies across 45 Big Mac editions from April 2000 to July 2026.</p><p>The <em>valuation gap</em> is the Big Mac's US-dollar price relative to the American price (−24% means 24% cheaper than in the United States). Differences between gaps are given in percentage points. Brent is averaged over the 30 days before each edition, and an economy is an oil exporter when its previous-year production exceeds its consumption. Every uncertainty interval on this page is a 95% bootstrap interval.</p></details><details><summary>Limitations</summary><ul>
                 <li>
-                    <strong>RQ1 — Calm versus volatile oil markets.</strong>
-                    Is the association between Brent price changes and Big Mac
-                    valuation-gap changes different when oil markets are calm
-                    and when they move a lot?
-                </li>
-                <li>
-                    <strong>RQ2 — Stability over time.</strong>
-                    Has this association stayed the same from 2000 to 2026, or
-                    has it strengthened and weakened?
-                </li>
-                <li>
-                    <strong>RQ3 — Exporters versus importers.</strong>
-                    Do oil-exporting and oil-importing economies show different
-                    valuation gaps, and does that difference grow when oil is
-                    expensive?
-                </li>
-            </ol>
-        </section>
-
-        <!-- 3. Data in brief -->
-        <section>
-            <h2>The data in brief</h2>
-
-            <p>
-                We combine The Economist's Big Mac Index, daily Brent crude
-                prices from the U.S. Energy Information Administration (EIA),
-                and country oil production and consumption from the Energy
-                Institute. The merged panel holds 2,011 economy-edition
-                observations: 55 economies across 45 Big Mac editions from
-                April 2000 to July 2026.
-            </p>
-
-            <p>
-                The <em>valuation gap</em> is the Big Mac's US-dollar price
-                relative to the American price (−24% means 24% cheaper than in
-                the United States). Differences between gaps are given in
-                percentage points. Brent is averaged over the 30 days before
-                each edition, and an economy is an oil exporter when its
-                previous-year production exceeds its consumption. Every
-                uncertainty interval on this page is a 95% bootstrap interval.
-            </p>
-        </section>
-
-        <!-- 4. Findings, in the order of the questions -->
-        <section>
-            <span class="rq-label">RQ1 · Relationship</span>
-            <h2>Figure 1 — Gaps tend to rise with Brent, whether oil markets are calm or volatile</h2>
-
-            <img
-                class="figure"
-                src="visuals/figure1.png"
-                alt="Scatterplot of Brent oil-price changes against Big Mac valuation-gap changes, one point per edition, with trend lines and 95% confidence bands for calm and high-movement intervals"
-            >
-
-            <p class="takeaway">
-                When Brent rises, Big Mac gaps tend to rise too: about +2.6
-                points per +10% in calm intervals and +1.0 in volatile ones,
-                with overlapping uncertainty.
-            </p>
-
-            <p>
-                Each point is one Big Mac edition, with the valuation-gap change
-                averaged over the economies that appear in consecutive editions.
-                Both trend lines slope upwards (calm: 95% CI 1.0 to 4.7;
-                high-movement: 0.2 to 1.7). The intervals overlap, so we cannot
-                say that the relationship differs between calm and volatile
-                oil markets.
-            </p>
-
-            <p>
-                <strong>So what?</strong> Oil prices and the index have moved
-                together, so a gap observed right after a large oil move
-                should not be read as a pure purchasing-power signal.
-            </p>
-
-            <p class="caption">
-                Sources: The Economist Big Mac Index; EIA Brent. High-movement
-                intervals are above the median standardized absolute Brent change.
-                Descriptive, not causal.
-            </p>
-        </section>
-
-        <section>
-            <span class="rq-label">RQ2 · Trend over time</span>
-            <h2>Figure 2 — The oil link faded after the mid-2010s</h2>
-
-            <img
-                class="figure"
-                src="visuals/figure2.png"
-                alt="Line chart of the rolling ten-edition slope between Brent changes and valuation-gap changes, with a 95% bootstrap band, from 2005 to 2024"
-            >
-
-            <p class="takeaway">
-                A +10% Brent move went with +1.3 to +3.3 points of gap change
-                before 2015, and with roughly zero since 2017.
-            </p>
-
-            <p>
-                The slope from Figure 1 is re-estimated in every window of ten
-                consecutive editions (about five years) and drawn at the
-                window's centre. It peaks at +3.3 points in the 2009–2014 window
-                and drops to −0.5 points in the latest window (2022–2026, 95% CI
-                −1.2 to +0.5). The same pattern appears with eight- and
-                twelve-edition windows.
-            </p>
-
-            <p>
-                <strong>So what?</strong> The association in Figure 1 is mostly
-                a story of the 2000s and early 2010s; it is not a stable rule
-                for reading today's index.
-            </p>
-
-            <p class="caption">
-                Sources: The Economist Big Mac Index; EIA Brent. Windows overlap,
-                so neighbouring points are not independent.
-            </p>
-        </section>
-
-        <section>
-            <span class="rq-label">RQ3 · Distribution</span>
-            <h2>Figure 3 — Oil role barely separates Big Mac valuations</h2>
-
-            <img
-                class="figure"
-                src="visuals/figure3.png"
-                alt="Two histograms on a shared log scale showing the distribution of valuation gaps for oil exporters and oil importers, with medians and 95% confidence bands"
-            >
-
-            <p class="takeaway">
-                Across 26 years, knowing whether a country exports oil tells
-                you almost nothing about how cheap its Big Mac is.
-            </p>
-
-            <p>
-                Most Big Macs are cheaper than in the United States. The
-                exporters' median gap is −17% and the importers' −24%: a
-                difference of 7 percentage points whose 95% interval runs from
-                −8 to +23. Oil role explains about 2% of the variance in gaps.
-                The log scale treats −50% and +100% as equally far from parity;
-                the tails are real economies such as Norway (expensive) and
-                Venezuela in 2015–2016 (exchange controls).
-            </p>
-
-            <p class="caption">
-                Sources: The Economist Big Mac Index; Energy Institute. Intervals
-                resample whole economies; 8 economies change oil role over time.
-            </p>
-        </section>
-
-        <section>
-            <span class="rq-label">RQ3 · Comparison across categories</span>
-            <h2>Figure 4 — Above $90 Brent, exporters pull ahead only because of Venezuela and Argentina</h2>
-
-            <img
-                class="figure"
-                src="visuals/figure4.png"
-                alt="Box plots of exporter and importer valuation gaps in three Brent price bands, with notches for the median's 95% confidence interval and Venezuela and Argentina marked above $90"
-            >
-
-            <p class="takeaway">
-                Only above $90 Brent do exporters clearly separate, and two
-                exchange-controlled economies account for most of that gap.
-            </p>
-
-            <p>
-                Exporters' median gap sits 3 points above importers' below $60
-                and 8 points above at $60–90. Above $90 the difference is 16
-                points (95% CI 11 to 34), but without Venezuela and Argentina it
-                falls to 5 points. Seven of the nine editions above $90 come
-                from 2011–2014, so this band mostly describes a single episode.
-            </p>
-
-            <p>
-                <strong>So what?</strong> The oil-price effect on the
-                exporter–importer split is driven by economies whose official
-                exchange rates did not reflect market rates, not by oil
-                exporters in general.
-            </p>
-
-            <p class="caption">
-                Sources: The Economist Big Mac Index; EIA Brent; Energy Institute.
-                Notches are 95% CIs of the median (editions resampled); Brent is
-                not inflation-adjusted.
-            </p>
-        </section>
-
-        <!-- 5. Explore: interactive and advanced figures -->
-        <section>
-            <span class="rq-label">Explore · Interactive</span>
-            <h2>Figure 5 — Every economy, edition by edition</h2>
-
-            <p>
-                Hover over a grey line to see which economy it is; pick an
-                economy from the menu to highlight it; click a legend entry to
-                show or hide a group.
-            </p>
-
-            <iframe
-                class="embed"
-                src="visuals/interactive_explorer.html"
-                title="Interactive chart of every economy's Big Mac valuation gap over time, with exporter and importer medians and the Brent price"
-                height="870"
-                loading="lazy"
-            ></iframe>
-
-            <p class="takeaway">
-                Exporters' median has sat above importers' in every edition
-                since 2011, but single economies, not the medians, carry the big
-                swings.
-            </p>
-
-            <p>
-                The difference between the two medians peaked at 41 points in
-                2012 and has ranged from 0 to 18 points since 2015. Highlighting
-                Venezuela or Norway shows how far one economy can move compared
-                with the group medians that Figures 3 and 4 summarise.
-            </p>
-
-            <p class="caption">
-                Sources: The Economist Big Mac Index; EIA Brent; Energy Institute.
-                A break in a line means the economy is missing from that edition.
-            </p>
-        </section>
-
-        <section>
-            <span class="rq-label">Explore · Animation</span>
-            <h2>Figure 6 — The tilt that appears when oil is expensive</h2>
-
-            <p>
-                Press Play to move through the years, or choose an economy under
-                “Track” to follow its path.
-            </p>
-
-            <iframe
-                class="embed"
-                src="visuals/oil_bubbles.html"
-                title="Animated bubble chart of oil balance against Big Mac valuation gap, one frame per year, with bubble area showing oil consumption"
-                height="1150"
-                loading="lazy"
-            ></iframe>
-
-            <p class="takeaway">
-                The more oil an economy exports, the less undervalued its Big
-                Mac tends to be: a weak link that tightens when oil is expensive.
-            </p>
-
-            <p>
-                Figures 3 and 4 split economies into two groups; the animation
-                keeps the full size of each economy's oil surplus or deficit. The
-                rank correlation between oil balance and valuation gap averages
-                0.20 in years with Brent at $90 or more and 0.11 otherwise, and
-                it moves with Brent across years (correlation 0.69). A static
-                chart would need 27 panels to show this tilt appearing and
-                fading.
-            </p>
-
-            <p class="caption">
-                Sources: The Economist Big Mac Index; EIA Brent; Energy Institute.
-                Bubble area shows oil consumption; the trend line and correlation
-                give every economy the same weight.
-            </p>
-        </section>
-
-        <!-- 6. Conclusion that takes a side -->
-        <section>
-            <h2>Conclusion: oil leaves a small, fading fingerprint on the Big Mac Index</h2>
-
-            <p>
-                Our answer to the title question is <strong>mostly no</strong>.
-                Oil prices and Big Mac gaps did move together in the 2000s and
-                early 2010s (Figure 1), but that link has faded since the
-                2014–2016 oil price collapse (Figure 2). Oil exporters' Big Macs
-                do look a few points less undervalued than importers' (Figures 3
-                and 5), and slightly more so when oil is expensive (Figure 6),
-                yet oil role explains only about 2% of the differences between
-                countries, and the largest gaps come from Venezuela and Argentina,
-                two economies with controlled exchange rates (Figure 4).
-            </p>
-
-            <p>
-                <strong>For readers of the index:</strong> the Big Mac Index
-                remains a usable rough signal of purchasing power. Expect oil
-                exporters' gaps to sit a few points closer to parity than
-                importers', be cautious right after large oil moves, and set
-                aside economies whose official exchange rate is not a market rate.
-            </p>
-        </section>
-
-        <!-- 7. Limitations and ethics -->
-        <section>
-            <h2>Limitations and ethics</h2>
-
-            <h3>Limitations</h3>
-
-            <ul>
-                <li>
-                    All results are descriptive associations, not causal effects.
+                    All results describe associations; the design cannot identify causal effects.
                     Consecutive editions are related, so the bootstrap intervals
                     are somewhat too narrow.
                 </li>
                 <li>
                     Samples are small where it matters most: 44 editions in
                     Figure 1, ten editions per window in Figure 2, and nine
-                    editions above $90 in Figure 4, seven of them from 2011–2014.
+                    editions above $90 in Figure 4, seven of them from 2011-2014.
                 </li>
                 <li>
                     Oil role is a proxy: previous-year production minus
@@ -497,20 +55,22 @@
                 </li>
                 <li>
                     The Big Mac Index uses official exchange rates, which do not
-                    reflect market rates under exchange controls. The euro area is
+                    reflect market rates under exchange controls (Venezuela's rate moved from 52 to 197 bolívares per dollar within 2015 while its menu price stayed at 132). The euro area is
                     a single observation, coverage grows from 27 to 55 economies,
                     and Brent prices are not adjusted for inflation.
                 </li>
                 <li>
-                    The separately supplied Energy Institute 2026 PDF covers
-                    2015–2025 and does not independently reproduce the full
-                    historical series used here.
+                    Brent and the Big Mac Index are both quoted in US dollars, so a
+                    common dollar cycle may account for part of the co-movement in
+                    Figures 1 and 2.
                 </li>
-            </ul>
-
-            <h3>Ethics</h3>
-
-            <ul>
+                <li>
+                    Reproducibility: Brent is the EIA daily series, also published on
+                    FRED (DCOILBRENTEU). Oil production and consumption come from the
+                    Energy Institute's Statistical Review consolidated dataset, a free
+                    download after registration.
+                </li>
+            </ul></details><details><summary>Ethics</summary><ul>
                 <li>
                     All data are public and aggregated at country level; no
                     personal data are used. Each source's licence and reuse terms
@@ -529,28 +89,21 @@
                     The full analysis can be reproduced from the scripts with a
                     fixed random seed; AI assistance is documented in AI_USAGE.md.
                 </li>
-            </ul>
-        </section>
-
-        <!-- 8. References -->
-        <section>
-            <h2>References</h2>
-
-            <ol class="references">
+            </ul></details><details><summary>References</summary><ol class="references">
                 <li>
                     The Economist. <em>The Big Mac index</em> (data and
                     methodology).
-                    <a href="https://github.com/TheEconomist/big-mac-data">github.com/TheEconomist/big-mac-data</a>
+                    <a target="_blank" rel="noopener" href="https://github.com/TheEconomist/big-mac-data">github.com/TheEconomist/big-mac-data</a>
                 </li>
                 <li>
                     U.S. Energy Information Administration. <em>Europe Brent Spot
                     Price FOB, daily</em>.
-                    <a href="https://www.eia.gov/dnav/pet/hist/RBRTED.htm">eia.gov/dnav/pet/hist/RBRTED.htm</a>
+                    <a target="_blank" rel="noopener" href="https://www.eia.gov/dnav/pet/hist/RBRTED.htm">eia.gov/dnav/pet/hist/RBRTED.htm</a>
                 </li>
                 <li>
                     Energy Institute (2026). <em>Statistical Review of World
                     Energy</em>.
-                    <a href="https://www.energyinst.org/statistical-review/resources-and-data-downloads">energyinst.org/statistical-review</a>
+                    <a target="_blank" rel="noopener" href="https://www.energyinst.org/statistical-review/resources-and-data-downloads">energyinst.org/statistical-review</a>
                 </li>
                 <li>
                     Efron, B., &amp; Tibshirani, R. J. (1993). <em>An Introduction
@@ -564,40 +117,63 @@
                     Okabe, M., &amp; Ito, K. (2008). <em>Color Universal Design
                     (CUD): How to make figures and presentations that are friendly
                     to colorblind people</em>.
-                    <a href="https://jfly.uni-koeln.de/color/">jfly.uni-koeln.de/color</a>
+                    <a target="_blank" rel="noopener" href="https://jfly.uni-koeln.de/color/">jfly.uni-koeln.de/color</a>
                 </li>
-            </ol>
-        </section>
+            </ol></details></div><div class="resources"><h3>Project resources</h3><a href="data/merged_dataset.csv">Merged dataset<small>CSV ↓</small></a><a href="data/README.md">Data cards<small>MD ↓</small></a><a href="scripts/eda.ipynb">Exploratory notebook<small>IPYNB ↓</small></a><a href="scripts/figures.py">Figure script<small>PY ↓</small></a><a href="PROPOSAL.md">Project proposal<small>MD ↓</small></a><a href="AI_USAGE.md">AI usage<small>MD ↓</small></a><a href="https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-data-pilgrims" target="_blank" rel="noopener">GitHub repository<small>ONLINE ↗</small></a></div></div></section></main>
+<footer class="wrap endline"><span>Data Pilgrims · IE 421</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="pair" aria-label="Figure 2 and Figure 6"><p><strong>Figure 2 and Figure 6 ask different questions.</strong> Figure 2 asks whether gaps <em>move</em> when oil moves; that link has faded. Figure 6 asks where economies <em>sit</em> in a given year; there, oil exporters have moved closer to parity. Both can be true at once.</p><button type="button" class="pairbtn" id="pairclose">Close</button></dialog>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modalbar"><strong id="modal-title">Figure</strong><div><button type="button" id="size" class="jump">Actual size</button><button type="button" id="close" class="jump">Close ×</button></div></div><div class="zoomview"><img id="enlarged" alt=""></div></dialog><script>const bar = document.querySelector('.progress i');
+const onScroll = () => {
+  const h = document.documentElement;
+  bar.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%';
+};
+window.addEventListener('scroll', onScroll, {passive: true});
+onScroll();
+const modal = document.getElementById('modal');
+const zoomview = modal.querySelector('.zoomview');
+const sizeButton = document.getElementById('size');
+document.querySelectorAll('[data-figure]').forEach(button => {
+  button.onclick = () => {
+    const n = button.dataset.figure;
+    const img = document.getElementById('img-' + n);
+    const enlarged = document.getElementById('enlarged');
+    enlarged.src = img.src;
+    enlarged.alt = img.alt;
+    document.getElementById('modal-title').textContent = 'Figure ' + n;
+    zoomview.classList.remove('full');
+    sizeButton.textContent = 'Actual size';
+    modal.showModal();
+    document.getElementById('close').focus();
+  };
+});
+sizeButton.onclick = () => {
+  sizeButton.textContent = zoomview.classList.toggle('full') ? 'Fit chart' : 'Actual size';
+};
+document.getElementById('close').onclick = () => modal.close();
+modal.onclick = e => { if (e.target === modal) modal.close(); };
+document.querySelectorAll('iframe').forEach(frame => {
+  function watch() {
+    const body = frame.contentDocument?.body;
+    if (!body) return;
+    const resize = () => {
+      const height = Math.ceil(body.getBoundingClientRect().height) + 3;
+      if (height > 100) frame.style.height = height + 'px';
+    };
+    new ResizeObserver(resize).observe(body);
+    resize();
+  }
+  frame.addEventListener('load', watch);
+  watch();
+});
 
-        <section class="links">
-            <h2>Project Resources</h2>
-
-            <a href="https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-data-pilgrims">
-                GitHub Repository
-            </a>
-
-            <a href="data/README.md">
-                Data Cards
-            </a>
-
-            <a href="scripts/eda.ipynb">
-                EDA Notebook
-            </a>
-
-            <a href="scripts/figures.py">
-                Figure Script
-            </a>
-
-            <a href="PROPOSAL.md">
-                Project Proposal
-            </a>
-        </section>
-
-    </main>
-
-    <footer>
-        IE 421 — Data Science for Engineers | Data Pilgrims
-    </footer>
-
-</body>
-</html>
+const pair = document.getElementById('pair');
+document.getElementById('pairopen').onclick = () => pair.showModal();
+document.getElementById('pairclose').onclick = () => pair.close();
+pair.onclick = e => { if (e.target === pair) pair.close(); };
+/* The charts report their own height, which also works when the page is opened from disk. */
+addEventListener('message', e => {
+  const f = [...document.querySelectorAll('iframe')].find(x => x.contentWindow === e.source);
+  if (f && e.data && e.data.height > 100) f.style.height = e.data.height + 'px';
+});
+</script><!-- Fonts: DM Sans and Instrument Serif, SIL Open Font License 1.1, see scripts/fonts/OFL.txt -->
+</body></html>

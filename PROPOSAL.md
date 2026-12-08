@@ -12,13 +12,13 @@ The Big Mac Index is often taught as a simple test of purchasing power parity (P
 
 | Dataset | Link | What is in it |
 |---|---|---|
-|big-mac-2025-01-01.xls|https://github.com/TheEconomist/big-mac-data|Big Mac prices and index values for about 55 economies, 2000–2025.|
-|bigmac.csvs|https://bigmacindex.app/data/|Big Mac prices, exchange rates, and raw and GDP-adjusted index values for 56 economies (2000–2026).|
-|RBRTEd.xls|https://www.eia.gov/dnav/pet/hist/RBRTED.htm|Daily Europe Brent crude spot prices in US dollars per barrel (1987–present).|
-|Statistical Review of World Energy Narrow format.csv|https://www.energyinst.org/statistical-review/resources-and-data-downloads|Annual country-level energy data for 1965–2025, covering production, consumption, electricity, fuels, and emissions.|
+|big-mac-2025-01-01.xls|https://github.com/TheEconomist/big-mac-data|Big Mac prices and index values for about 55 economies, 2000-2025.|
+|bigmac.csvs|https://bigmacindex.app/data/|Big Mac prices, exchange rates, and raw and GDP-adjusted index values for 56 economies (2000-2026).|
+|RBRTEd.xls|https://www.eia.gov/dnav/pet/hist/RBRTED.htm|Daily Europe Brent crude spot prices in US dollars per barrel (1987-present).|
+|Statistical Review of World Energy Narrow format.csv|https://www.energyinst.org/statistical-review/resources-and-data-downloads|Annual country-level energy data for 1965-2025, covering production, consumption, electricity, fuels, and emissions.|
 
 ## Our questions
 
 1. Is the association between Brent price changes and Big Mac currency gaps stronger in periods of high oil-price volatility than in calm periods?
-2. Is the relationship between Brent and Big Mac currency gaps stable over time, or does it strengthen and weaken across 2000–2025?
+2. Is the relationship between Brent and Big Mac currency gaps stable over time, or does it strengthen and weaken across 2000-2025?
 3. How much of the cross-country spread in Big Mac currency gaps is explained by the difference between oil exporters and oil importers, and does that share grow when oil prices are higher?

@@ -8,9 +8,10 @@ Run from the repository root:
    with the file content (base64) and its version (blob sha), which is saved in big-mac-version.json.
    If the API is unavailable (rate limit: 60 requests/hour), the raw file URL is used instead.
 2. Brent daily spot price (EIA series RBRTE), downloaded directly from EIA only.
-3. Energy Institute: PDF tables are included under references/ and data/ei_pdf_2026/;
-   run scripts/extract_ei_pdf.py to re-extract 2015–2025 values. This is not
-   a source for the entire 1965–2025 historical table.
+3. Energy Institute: not downloaded by this script. For the 2015-2025 PDF route, place the 2026
+   report at data/raw/EI_Statistical_Review_2026.pdf and run
+   python scripts/preprocess.py --ei-source pdf (needs Poppler pdftotext). This is not
+   a source for the entire 1965-2025 historical table.
 """
 
 import argparse
@@ -33,7 +34,8 @@ BIGMAC_FILES = {  # local name -> path in the GitHub repository
     "big-mac-source-data-v2.csv": "source-data/big-mac-source-data-v2.csv",  # cross-check only
 }
 BRENT_URL = "https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls"
-EI_INFO = "  PDF-derived oil tables supplied (2015–2025 only); run python scripts/extract_ei_pdf.py."
+EI_INFO = ("  Energy Institute PDF route (2015-2025 only): place the report at "
+           "data/raw/EI_Statistical_Review_2026.pdf, then run python scripts/preprocess.py --ei-source pdf.")
 
 
 def get(url: str) -> requests.Response:
